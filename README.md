@@ -1,15 +1,46 @@
-# 红楼一梦 · 大观园生成式智能体小镇
-
-深秋，第四十二回刚过。化名走进大观园，找黛玉聊起一桩心事，过几日再见宝玉，看看他是否也听说了这件事。
-
 <p align="center">
-  <img src="web/public/portraits/daiyu.png" width="22%" alt="林黛玉接落花">
-  <img src="web/public/portraits/baoyu.png" width="22%" alt="贾宝玉赠春枝">
-  <img src="web/public/portraits/baochai.png" width="22%" alt="薛宝钗折金桂">
-  <img src="web/public/portraits/xiangyun.png" width="22%" alt="史湘云簪花笑">
+  <a href="https://raw.githubusercontent.com/GUMUTANXI/HongLouYiMeng/main/media/trailer.mp4"><img src="media/cover.jpg" width="100%" alt="红楼一梦 · 这一回，你也在书里。点击打开宣传片。"></a>
 </p>
 
-金陵十二钗和贾宝玉各有日程、记忆与说话方式。你可以旁听偶遇，赴约，参加海棠诗社，或到太虚幻境寻找元春与可卿。对话时打开「思绪」，可以查看角色想起的往事、原文片段和检索得分。
+<p align="center">
+  <a href="https://raw.githubusercontent.com/GUMUTANXI/HongLouYiMeng/main/media/trailer.mp4"><strong>▶ 观看宣传片 · 39 秒</strong></a>　｜　<a href="#start">本机运行</a>　｜　<a href="#architecture">项目架构</a>　｜　<a href="#agents">Agent 工作流程</a>　｜　<a href="#evaluation">检索评测</a>
+</p>
+
+# 红楼一梦 · 大观园生成式智能体小镇
+
+> 林姑娘，申时去沁芳亭吃茶可好？
+
+第四十二回刚过，正是深秋。你带着姑苏的碧螺春入园，约黛玉吃茶。几个时辰后，你赶到沁芳亭。她还记得这场约定吗？倘若她在路上遇见李纨，赴约的会不会多一个人？
+
+宣传片把一场茶约画成了立体书、花笺和时辰盘，配乐为《花信》。在游戏里，你来决定第一句话，之后的故事由人物之间的相遇和记忆接着写。
+
+| 俯瞰沁芳亭 | 在藕香榭问惜春画到了哪里 |
+| :---: | :---: |
+| ![大观园中的沁芳亭与水系](media/garden.jpg) | ![惜春的回答与本轮检索到的记忆](media/dialog.jpg) |
+
+**13 位角色 · 271 条初始记忆 · 983 个原文片段**。每个人按自己的日程起居，有自己的称呼、口吻和往事。打开对话框的「忆」，可以看到这一句回答用到了哪些记忆。
+
+<details>
+<summary>展开人物画册 · 原版与像素立绘</summary>
+
+<p align="center">
+  <img src="web/public/portraits/daiyu.png" width="23%" alt="林黛玉">
+  <img src="web/public/portraits/baoyu.png" width="23%" alt="贾宝玉">
+  <img src="web/public/portraits/baochai.png" width="23%" alt="薛宝钗">
+  <img src="web/public/portraits/xiangyun.png" width="23%" alt="史湘云">
+</p>
+<p align="center">
+  <img src="web/public/portraits/pixel/daiyu.png" width="23%" alt="林黛玉像素立绘">
+  <img src="web/public/portraits/pixel/baoyu.png" width="23%" alt="贾宝玉像素立绘">
+  <img src="web/public/portraits/pixel/baochai.png" width="23%" alt="薛宝钗像素立绘">
+  <img src="web/public/portraits/pixel/xiangyun.png" width="23%" alt="史湘云像素立绘">
+</p>
+
+在标题页选择人物和画风，点「查看像素立绘过程」可逐层回看起形、勾线与点染。
+
+</details>
+
+<a id="start"></a>
 
 ## 在本机运行
 
@@ -53,16 +84,47 @@ npm --prefix web run build
 | 追踪消息 | 在红线谱查看关系和传话，在记忆簿查看人物记下的事件 |
 | 保存一局 | 点「录」将本局事件保存在本机 `runs/`，下次从标题页查看回放 |
 
-## Agent 如何工作
+<a id="architecture"></a>
 
-1. `server/memory.py` 从 `data/` 加载世界设定、13 份角色卡和 271 条初始记忆。秦可卿的原著知识截至第 13 回，其余角色截至第 42 回。
-2. `server/retrieval.py` 使用 jieba、汉字二元组和 BM25。记忆按近期性、重要度、相关度分别归一化，以 1、1、2 加权。原文索引包含前 42 回的 983 个片段，支持按出场人物和章回过滤。
-3. `server/agents.py` 组织人物设定、称呼、记忆和原文，流式返回对话。交谈结束后更新印象、好感和约定。人物相遇时，近期见闻可能转化为另一人的转述记忆。
-4. `web/src/sim/` 驱动时间、寻路、人物调度和回放。`web/src/world/` 与 `web/src/chars/` 用 Three.js 构建园林和人物。立绘、像素图与分层笔迹见 `web/public/portraits/`。
+## 项目架构
+
+![玩家、场景调度、十三个智能体、知识库与模型的数据流](media/architecture.png)
+
+| 从哪里开始读 | 代码入口 | 负责什么 |
+| --- | --- | --- |
+| 为什么两个人会相遇 | [场景调度](web/src/sim/director.js) · [人物行为](web/src/sim/npc.js) | 时辰、日程、距离和对话时机 |
+| 为什么她记得这件事 | [记忆流](server/memory.py) · [检索](server/retrieval.py) | 章回过滤、记忆去重、BM25 与打分 |
+| 为什么她这样回答 | [Agent](server/agents.py) · [模型客户端](server/llm.py) | 角色口吻、称呼、上下文、流式回复和谈话总结 |
+| 怎样让人物在园中走动 | [园林](web/src/world/) · [人物](web/src/chars/) | Three.js 建模、动作、光照与昼夜变化 |
+
+<details>
+<summary>知识库如何构建 · 13 人的记忆分布</summary>
+
+![清洗流程和各人物的初始记忆数量](media/corpus.png)
+
+运行时只读取 [角色卡](data/characters/)、[原文片段](data/novel_chunks.json) 和 [世界设定](data/world.json)。图中左侧为整理阶段的输入。仓库只提供最终清洗版本。秦可卿的原著知识截至第 13 回，其余角色截至第 42 回。
+
+</details>
+
+<a id="agents"></a>
+
+## Agent 如何记住一次相遇
+
+![以探春为例，从感知、检索、组织提示到记忆写回、反思与计划](media/agent.png)
+
+**开口前**，角色用玩家化名和当前话语检索个人记忆。jieba 分词与汉字二元组共同参与 BM25 匹配。近期性、重要度、相关度分别归一化，按 1、1、2 加权。最近两天的玩家对话另有加分。前五条记忆和至多两个相关原文片段进入本轮提示。
+
+**告辞时**，角色总结这段谈话，更新印象与好感，记下双方约定的时辰和地点。一次对话里已经逐句计算过的好感，不会在结束时再加一遍。
+
+**分开后**，角色偶遇时可能聊起近三日听来的消息。另一人第一次听说你时，会把这段转述记进自己的记忆簿。打开红线谱，可以追踪消息从谁传给了谁。
+
+![玩家从建角入园到被记住和被谈论的过程](media/interaction.png)
 
 章回过滤只限定本地检索材料。在线模型仍可能误述情节或提前提及后文。
 
-## 测试
+<a id="evaluation"></a>
+
+## 检索评测与测试
 
 在已激活的 Python 虚拟环境中执行下列命令，两项都无需密钥。
 
@@ -71,7 +133,14 @@ python -m unittest discover -s tests -v
 python -m tools.eval retrieval
 ```
 
-随库 37 道检索题的本地结果为首条命中 32 道、前三条命中 35 道。此处只测记忆检索。完整评测 `python -m tools.eval all` 和交互示例 `python -m tools.test_agents` 会请求在线模型。完整评测可能调用约 130 次，并在 `runs/eval/` 写入问答和指标。
+在随库 37 道检索题上，两种配置的命中次数如下。
+
+| 配置 | Top 1 | Top 3 | Top 5 |
+| --- | ---: | ---: | ---: |
+| jieba，查询含地点 | 24 / 37 | 34 / 37 | 34 / 37 |
+| 加汉字二元组，查询去掉地点 | **32 / 37** | **35 / 37** | **35 / 37** |
+
+以上只测记忆检索。完整评测 `python -m tools.eval all` 和交互示例 `python -m tools.test_agents` 会请求在线模型。完整评测可能调用约 130 次，并在 `runs/eval/` 写入问答和指标。
 
 ## 本地数据边界
 

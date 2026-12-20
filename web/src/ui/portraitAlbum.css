@@ -1,0 +1,75 @@
+/* 首页的对照画签 */
+#title { gap: clamp(32px, 7vw, 128px); }
+#title .t-mist { background: radial-gradient(ellipse at 50% 45%, #f6ecd5a8, #f1e5cbea 78%, #e5d3b9); }
+.portrait-album, .painting {
+  font: 16px var(--serif); color: var(--ink); background: #f8efdc;
+  border: 1px solid #936c40; outline: 1px solid #bb9b64aa; outline-offset: -6px;
+  box-shadow: 0 14px 45px #42281138, inset 0 0 40px #cdb2894d;
+}
+.portrait-album { position: relative; width: clamp(332px, 30vw, 410px); padding: 20px 24px 18px; }
+.portrait-album :is(button,select), .painting :is(button,select) {
+  cursor: pointer; border: 1px solid transparent; font: inherit; color: var(--ink2); background: transparent;
+}
+.portrait-album :is(button,select):hover, .painting :is(button,select):hover { color: var(--cinnabar); }
+.album-heading, .album-nav, .album-crop, .album-pair, .painting-play { display: flex; justify-content: center; align-items: center; gap: 10px; }
+.album-heading { font: 26px var(--brush); letter-spacing: 5px; margin-bottom: 12px; }
+.album-heading::before, .album-heading::after { content: ""; width: 18%; height: 1px; background: #b99a65; }
+.album-pair button { position: relative; flex: 1; min-width: 0; padding: 0; border-color: #cfbb93; background: radial-gradient(ellipse at 50% 70%, #e3cdac 0%, #f9f1df 75%); }
+.album-pair img { display: block; width: 100%; height: clamp(142px, 29vh, 235px); object-fit: contain; object-position: 50% 100%; }
+.album-pair span { display: block; font: 19px/34px var(--serif); letter-spacing: .15em; background: #ebe0cb; }
+.album-pair [aria-pressed=true] { border-color: var(--cinnabar); box-shadow: inset 0 0 0 2px #a8322a33; }
+.album-pair [aria-pressed=true] span::after { content: "✓"; position: absolute; right: 12px; font: 16px/34px sans-serif; }
+.album-pair [aria-pressed=true] span, .album-crop [aria-pressed=true], .painting button[aria-pressed=true], .painting .play { color: var(--paper); background: var(--cinnabar); }
+.album-nav { margin: 5px 0; }
+.album-nav select { text-align: center; font-size: 18px; width: 100px; }
+.album-nav button { font: 26px/30px Georgia,serif; width: 38px; }
+.album-crop { padding: 9px 0; border-block: 1px solid #ceb68e88; gap: 7px; }
+.album-crop .r-face { display: block; width: 40px; height: 40px; border: 1px solid #b49464; background: #e5d4b1; }
+.album-crop button, .painting button, .painting select { border-color: #cdb997; padding: 4px 9px; }
+.portrait-album .open-painting { display: block; margin: 10px auto 0; letter-spacing: 2px; color: #862821; }
+.portrait-album button:hover, .painting button:hover { border-color: var(--cinnabar); }
+.portrait-album button[aria-pressed=true]:hover, .painting button[aria-pressed=true]:hover, .painting .play:hover { color: #fff; }
+.painting { width: min(95vw, 950px); max-height: 94vh; padding: clamp(15px, 2.3vw, 34px); }
+.painting::backdrop { background: #21160ec2; }
+.painting-page { display: grid; grid-template-columns: 1fr minmax(335px, 1fr); gap: 3vw; align-items: center; }
+.painting-sheet { position: relative; display: grid; place-items: center; border: 1px solid #b09164; background: linear-gradient(#fdf6e8,#eaddc4); }
+.painting-sheet canvas { width: 100%; max-width: 56vh; aspect-ratio: 3/4; image-rendering: pixelated; }
+.painting-sheet span { position: absolute; color: var(--ink2); }
+.painting-controls header { display: flex; align-items: center; justify-content: space-between; color: var(--cinnabar); letter-spacing: .15em; }
+.painting-controls header button { font-size: 14px; }
+.painting-controls h2 { margin: 12px 0 14px; font: 32px var(--brush); }
+.painting-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.painting-list button { padding: 6px 2px; }
+.painting-steps { display: flex; gap: 2px; margin-top: 22px; }
+.painting-steps button { padding: 5px 1px; flex: auto; font-size: 14px; border: 0; }
+.painting input { width: 100%; margin: 10px 0 15px; cursor: pointer; accent-color: var(--cinnabar); }
+.painting-play { justify-content: flex-start; }
+.painting-play .play { min-width: 92px; }
+.painting-play select { margin-left: auto; }
+.painting-controls small { display: block; margin-top: 12px; color: var(--ink2); }
+@media(max-width:1050px) {
+  #title .t-main h1 span { font-size: 10vw; }
+  #title .t-lead { max-width: 44vw; }
+  #title { gap: 3vw; }
+}
+@media(max-height:620px) {
+  #title .t-main h1 span { font-size: min(10vw,80px); }
+  .album-pair img { height: 24vh; }
+  .portrait-album { padding-block: 12px; }
+  #title .t-foot { display: none; }
+}
+@media(max-width:740px) {
+  #title { flex-direction: column; overflow-y: auto; justify-content: safe center; padding-block: 20px; }
+  #title .t-main { flex: none; }
+  #title .t-foot, #title .t-lead { display: none; }
+  #title .t-sub { margin: 10px 0; font-size: 14px; }
+  #title .t-btns button { min-width: 120px; height: 40px; font-size: 21px; }
+  .portrait-album { width: min(94vw,360px); }
+  .album-pair img { height: min(23vh,175px); }
+  .painting-page { grid-template-columns: 1fr; }
+  .painting-sheet canvas { width: min(56vw,30vh); }
+  .painting-controls { font-size: 14px; }
+  .painting-list { grid-template-columns: repeat(5,1fr); }
+  .painting-controls h2 { font-size: 22px; margin: 5px 0; }
+  .painting-steps { margin-top: 10px; }
+}

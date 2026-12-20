@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/GUMUTANXI/HongLouYiMeng/main/media/trailer.mp4"><strong>▶ 观看宣传片 · 39 秒</strong></a>　｜　<a href="#start">本机运行</a>　｜　<a href="#architecture">项目架构</a>　｜　<a href="#agents">Agent 工作流程</a>　｜　<a href="#evaluation">检索评测</a>
+  <a href="https://raw.githubusercontent.com/GUMUTANXI/HongLouYiMeng/main/media/trailer.mp4"><strong>▶ 观看宣传片 · 69 秒</strong></a>　｜　<a href="https://github.com/GUMUTANXI/HongLouYiMeng/releases/download/v1.0.0/trailer.mp4">下载 4K 60fps 原片</a>　｜　<a href="#start">本机运行</a>　｜　<a href="#architecture">项目架构</a>　｜　<a href="#agents">Agent 工作流程</a>　｜　<a href="#evaluation">检索评测</a>
 </p>
 
 # 红楼一梦 · 大观园生成式智能体小镇
